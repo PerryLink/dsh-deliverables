@@ -1,0 +1,15 @@
+{
+  "entity": "示例制造有限公司（合成）",
+  "currency": "CNY",
+  "period": "2026-11",
+  "tolerance": 1,
+  "checks": [
+    { "name": "fin_statement_check", "status": "run", "result": "clean" },
+    { "name": "bankrec_match", "status": "run", "exceptions": 2 },
+    { "name": "ap_match", "status": "run", "exceptions": 1 },
+    { "name": "invoice_dedup", "status": "not_run", "reason": "not installed" }
+  ],
+  "evidence": [
+    { "file": "samples/three-statement.json", "sha256": "synthetic-example-not-a-real-hash" }
+  ]
+}

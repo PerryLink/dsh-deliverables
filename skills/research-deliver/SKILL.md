@@ -10,7 +10,7 @@ whenToUse: 用户需要研究报告、行业报告、投资 memo、论文预检/
 
 - 已安装官方 `office`（`document_convert`、`document_recalculate`、`document_render`、`present`）。
 - 输入来自 `research_report`、`industry_report`、`fund_research`、`manuscript_check`、`claim_check` 等的密封产物或明确结果。
-- 没有输入时，先说明缺口；不生成“看似完整”的空报告。
+- 没有输入或工具未安装时，先说明缺口/写“未运行”；不生成“看似完整”的空报告。
 
 ## 原则
 
