@@ -4,7 +4,7 @@
 
 - `report-input.md`：带 `verified` / `unverified` / `unreviewed` 状态的样例报告；用于验收 `research-deliver` 是否保留状态与缺口。
 - `workpaper-input.json`：样例月结工作底稿数据；用于验收 `fin-deliver` 的 XLSX/Word 输出。
-- `out/demo.xlsx`、`out/demo.pptx`、`out/demo.html`：已生成的演示交付物（可由 `scripts/e2e.mjs` 重新生成/校验）。
+- `out/demo.xlsx`、`out/demo.pptx`、`out/demo.html`：已用合成样例生成的演示交付物；`scripts/e2e.mjs` 只检查它们存在并运行包测试，不重新生成。
 
 ## 最小验收
 
@@ -17,4 +17,4 @@
 
 ## 自动化
 
-`node scripts/e2e.mjs`：安装本包到临时 `DSH_HOME`、运行测试、检查样例交付物存在；生成/校验演示文件（需要 Python 的 openpyxl / python-pptx 可用）。
+`node scripts/e2e.mjs`：安装本包到临时 `DSH_HOME`、运行 `npm test`、检查样例交付物存在；不生成文件，也不需要 Python 的 openpyxl / python-pptx。
