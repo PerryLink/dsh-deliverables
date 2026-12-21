@@ -57,5 +57,9 @@
   },
   "publishConfig": {
     "access": "public"
+  },
+  "homepage": "https://github.com/PerryLink/dsh-deliverables#readme",
+  "bugs": {
+    "url": "https://github.com/PerryLink/dsh-deliverables/issues"
   }
 }
