@@ -1,64 +1,102 @@
 # dsh-deliverables
 
-A deliverable **Skill Pack** (skill-only plugin) for DeepSeek Harness. It registers two skills, `fin-deliver` and `research-deliver`, plus the `/deliver` command, to turn the output of existing tools/reports into editable, traceable, deliverable XLSX/Word/PDF, HTML or PPT. It adds no tools, storage, network access or model calls.
+[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) [![DSH plugin](https://img.shields.io/badge/dsh--plugin-✅-green)](https://github.com/topics/dsh-plugin)
 
-> **Unofficial plugin**: community-maintained, not affiliated with or endorsed by DeepSeek; not reviewed, certified or security-audited by DeepSeek.
-> 中文: [README.md](README.md)
+[简体中文](README.md) | English
 
-Last verified: 2026-12-19 · DeepSeek Harness `0.3.0-rc.4` (`dsh --version`) · Node `v24.22.3`.
+**Skill-only deliverable pack for DeepSeek Harness: registers `fin-deliver`, `research-deliver`, and `/deliver` to turn existing workpapers and research findings into editable, source-traceable XLSX, Word, PDF, HTML, and PPT files.**
 
-## Install (npm)
+<!-- automd:compat -->
+DSH `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · Zero runtime dependencies
+<!-- /automd:compat -->
 
-Version 0.1.3 is available on npm:
+<!-- automd:npm-downloads -->
+> npm total downloads: **749** (2026-12-19 to 2026-12-21, [official API](https://api.npmjs.org/downloads/point/2026-12-19:2026-12-21/dsh-deliverables); raw npm count incl. CI/mirrors/bots)
+<!-- /automd:npm-downloads -->
+
+## Overview
+
+`dsh-deliverables` is a skill-only bundle that registers two skills (`fin-deliver` and `research-deliver`) and the `/deliver` command without adding new tools, storage, network calls, or model invocations. It orchestrates DeepSeek Harness's official `office` capabilities (`document_convert`, `document_recalculate`, `document_render`, `present`) alongside upstream finance and research plugins to produce editable, verifiable deliverables.
+
+## Quick Start
+
+1. Install the plugin:
 
 ```sh
-dsh plugin --profile <name> add dsh-deliverables@0.1.3
+dsh plugin --profile <profile> add dsh-deliverables
 ```
 
-Alternatively, download `dsh-deliverables-0.1.2.tgz` from the [latest Release](https://github.com/PerryLink/dsh-deliverables/releases/latest) and install it offline:
+2. Verify registration and open a session in the **Standard** preset:
 
 ```sh
-dsh plugin --profile <name> add ./dsh-deliverables-0.1.2.tgz
+dsh --profile <profile> --dump-config | grep dsh-deliverables
 ```
 
-Real Office files require the official `office` skill (`document_convert`, `document_recalculate`, `document_render`, `present`). Without it the skills can only produce Markdown/CSV and will explicitly say no Office file was generated. Install the input packages you need, such as `dsh-fin-statement`, `dsh-finops-suite`, `dsh-research-report`, `dsh-industry-research` and `dsh-fund-research`.
+3. Run `/deliver` and specify your input file and desired format (for example, converting `samples/report-input.md` to HTML/Word or organizing `samples/workpaper-input.json` into a monthly-close XLSX). To uninstall, run `dsh plugin --profile <profile> remove dsh-deliverables`.
 
-## 3–5 minute quick start
+## Core Capabilities
 
-1. Install this package and confirm the current session can use the official `office` skill; install the input tools for the material you want to deliver.
-2. Start the profile (for example `dsh web`) and open a new session under the **Standard** preset.
-3. Type `/deliver`, then state the file and format. For example, ask `research-deliver` to turn `samples/report-input.md` into HTML/Word, or `fin-deliver` to turn `samples/workpaper-input.json` into a month-end workpaper.
-4. Expected behavior: `research-deliver` preserves `verified`/`unverified`/`unreviewed` states, the citation appendix and gaps; `fin-deliver` keeps a source/hash/location for every number; no fabricated numbers, citations or conclusions.
-5. If `office` or an input tool is missing, the skill says “not run” or “no Office file generated” instead of faking a deliverable.
-6. `samples/out/demo.xlsx`, `demo.pptx` and `demo.html` are demo files generated beforehand from the repository's synthetic samples. They are not customer data and not DSH screenshots. See [samples/README.md](samples/README.md) for samples and acceptance steps.
+- **`fin-deliver` skill**: Packages financial close workpapers (XLSX), Word memos, and PDFs with source/hash/location traceability on every figure while preserving original tool outputs.
+- **`research-deliver` skill**: Packages research, industry, and fund reports into HTML one-pagers, Word docs, and PPT decks while preserving `verified` / `mismatch` / `not_found` / `unreviewed` / `retracted` statuses and unchecked gaps.
+- **`/deliver` command**: Launches the deliverable workflow and pre-delivery quality checks inside Standard sessions.
+- **Official `office` delegation**: Uses the host's built-in `office` tools for conversion, recalculation, rendering, and presentation with zero custom Office engines.
 
-## What it does
+## How It Works
 
-- `fin-deliver`: finance month-end workpapers (XLSX), Word memos and PDF; each number carries source/hash/location; raw tool outputs are kept.
-- `research-deliver`: HTML one-pagers, Word and PPT for research/industry/fund reports; preserves `verified` / `mismatch` / `not_found` / `unreviewed` / `retracted` states and “not checked” items.
-- Uses the official `office` tools for conversion, recalculation, rendering and `present`; no separate renderer or PPT engine.
+The bundle registers both skills and `/deliver` via `cordis.patch.yml`. When invoked, the skill guides the agent to gather verified upstream outputs, enforce source traceability and status preservation, and invoke the host's `office` tools to generate deliverables. If `office` is unavailable, it degrades cleanly to Markdown/CSV and explicitly states that no Office file was produced.
 
-## Security, permissions and data
+## Commands, Tools & UI
 
-- **Skill-only**: registers two skills and the `/deliver` command; adds no tools, storage, background jobs, network requests or model calls.
-- **Permissions**: calls only installed `office` and input tools; the scope for file reads/writes, conversion and rendering is set by the host tools and your authorization.
-- **Data**: the package itself reads/writes no business files and sends no data anywhere; raw statements/line items do not go into deliverables, which use only necessary fields, summaries and redacted samples. Generated files are written to the workspace by host tools.
-- **Telemetry**: none. No analytics, crash reporting or external endpoints.
+| Component | Name | Purpose |
+|---|---|---|
+| Skill | `fin-deliver` | Turns finance workpapers into editable XLSX, Word memos, or PDFs |
+| Skill | `research-deliver` | Turns research findings into HTML, Word, or PPT with intact verification statuses |
+| Command | `/deliver` | Starts the deliverable packaging workflow in Standard sessions |
 
-## Boundaries
+## Configuration
 
-- No fabricated numbers, citations or conclusions; do not hide unverified items; never turn `unverified` into `verified`.
-- No audit/assurance conclusions, tax conclusions, ethics or funding conclusions; do not replace the author, finance or IRB/funder.
-- Keep originals editable; do not overwrite or delete source files; validate format, placeholders, sources and opening before delivery.
-- Images from `document_render` may not show in the Web UI; verify via PDF or the actual file.
+No Cordis config keys are required. See [docs/configuration.md](docs/configuration.md) for host capability requirements and upstream plugin pairings.
 
-## Compatibility and verification
+```yaml
+- insert:
+    - id: dsh-deliverables
+      name: dsh-deliverables
+```
 
-- `engines.node`: `^22.19.0 || >=24.0.0`; `engines.dsh`: covers `0.2.x` through `<0.4.0-0`. Verified with DeepSeek Harness `0.3.0-rc.4` and Node `v24.22.3`; as of 2026-12-19 `0.3.0` final had not been released, so no claim is made for `0.3.0` final.
-- 2026-12-19: `npm test` **11/11 passed** (skill loading, frontmatter edges, command registration/fallback, package metadata).
-- 2026-12-19: installed this package's tarball into a temporary `DSH_HOME` profile and confirmed its plugin row in `--dump-config`; all five workbench packages install this way.
-- No deliverables were generated and accepted for a real customer project; `samples/out/` contains demo files generated from synthetic samples, not customer cases or audit/investment opinions.
+## Security Boundaries, Permissions & Known Limitations
 
-## License
+- **Skill-only, zero telemetry**: Registers no tools, storage, background jobs, network calls, or extra LLM calls; all file I/O runs through host tools under your approval.
+- **Integrity rules**: Never fabricates numbers, citations, or conclusions; never upgrades `unverified` items to `verified`; never overwrites source files; keeps raw transaction dumps out of deliverables in favor of summaries and redacted samples.
+- **Official `office` dependency**: Generating real XLSX/DOCX/PDF/PPTX files requires the host `office` capability; inspect generated PDFs/files directly if `document_render` previews do not appear in Web UI.
+- **Professional disclaimer**: Does not issue audit, assurance, tax, ethics, or investment opinions.
 
-Apache-2.0
+## Compatibility
+
+- **DeepSeek Harness**: `>=0.3.0-rc.4 <0.4.0-0`
+- **Node.js**: `>=24.9.0 <25` (zero runtime dependencies)
+
+## Extensions & Advanced Usage
+
+Review `samples/README.md` for pre-generated synthetic demonstration files (`samples/out/demo.xlsx`, `demo.pptx`, `demo.html`) and run `npm test` or `npm run e2e` to verify skill loading and command registration.
+
+## FAQ
+
+- **What happens if the host does not have the `office` capability enabled?**
+  The skills output Markdown/CSV instead and clearly note that no Office files were generated.
+- **Which upstream plugins pair best with `dsh-deliverables`?**
+  Pair `fin-deliver` with `dsh-fin-statement` and `dsh-finops-suite`, and pair `research-deliver` with `dsh-research-report`, `dsh-industry-research`, and `dsh-fund-research`.
+- **Will `/deliver` overwrite my source files?**
+  No. Source files remain untouched; generated files are written to new workspace paths via host tools.
+
+## Ecosystem & Interoperability
+
+Serves as the shared deliverable layer for PerryLink's finance and research plugins (`dsh-fin-statement`, `dsh-finops-suite`, `dsh-research-report`, `dsh-industry-research`, `dsh-fund-research`). See the full 99-plugin catalog in [docs/family.md](docs/family.md).
+
+## Development & License
+
+- Local verification: `npm test` (`node --test test/*.test.mjs`)
+- License: Apache-2.0 (see [LICENSE](LICENSE))
+
+<!-- automd:footer -->
+© PerryLink · Apache-2.0 · [GitHub](https://github.com/PerryLink/dsh-deliverables)
+<!-- /automd:footer -->
