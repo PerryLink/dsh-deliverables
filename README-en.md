@@ -7,7 +7,7 @@
 **Skill-only deliverable pack for DeepSeek Harness: registers `fin-deliver`, `research-deliver`, and `/deliver` to turn existing workpapers and research findings into editable, source-traceable XLSX, Word, PDF, HTML, and PPT files.**
 
 <!-- automd:compat -->
-DSH `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · Zero runtime dependencies
+DSH `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · Zero runtime dependencies
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -72,7 +72,7 @@ No Cordis config keys are required. See [docs/configuration.md](docs/configurati
 
 ## Compatibility
 
-- **DeepSeek Harness**: `>=0.3.0-rc.4 <0.4.0-0`
+- **DeepSeek Harness**: `>=0.4.0-alpha.1 <0.5.0-0`
 - **Node.js**: `>=24.9.0 <25` (zero runtime dependencies)
 
 ## Extensions & Advanced Usage
