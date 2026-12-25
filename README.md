@@ -7,7 +7,7 @@
 **面向 DeepSeek Harness 的交付物 Skill Pack（纯技能插件）：注册 `fin-deliver` 与 `research-deliver` 技能及 `/deliver` 命令，将已有底稿与研究报告整理为可编辑、可追溯的 XLSX / Word / PDF / HTML / PPT。**
 
 <!-- automd:compat -->
-DSH `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · Zero runtime dependencies
+DSH `>=0.3.0-rc.4 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · Zero runtime dependencies
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -72,7 +72,7 @@ dsh --profile <profile> --dump-config | grep dsh-deliverables
 
 ## 兼容性
 
-- **DeepSeek Harness**：`>=0.3.0-rc.4 <0.4.0-0`
+- **DeepSeek Harness**：`>=0.3.0-rc.4 <0.5.0-0`
 - **Node.js**：`>=24.9.0 <25`（零运行时依赖）
 
 ## 扩展与进阶
