@@ -29,10 +29,15 @@ dsh plugin --profile <profile> add dsh-deliverables
 2. 验证插件已挂载，并在 **Standard** 预设下启动会话（如 `dsh web`）：
 
 ```sh
+# macOS / Linux
 dsh --profile <profile> --dump-config | grep dsh-deliverables
+# Windows PowerShell
+dsh --profile <profile> --dump-config | Select-String dsh-deliverables
 ```
 
-3. 在会话中输入 `/deliver` 并指定输入文件与目标格式（例如将 `samples/report-input.md` 整理为 HTML/Word，或将 `samples/workpaper-input.json` 整理为月结底稿 XLSX）。卸载请执行 `dsh plugin --profile <profile> remove dsh-deliverables`。
+3. 在会话中输入 `/deliver` 并指定输入文件与目标格式（例如：“用 `/deliver` 把 `samples/report-input.md` 整理为可编辑 Word 报告”或“把 `samples/workpaper-input.json` 整理为月结底稿 XLSX”）。卸载请执行 `dsh plugin --profile <profile> remove dsh-deliverables`。
+
+> **使用前注意**：本包为**纯技能插件（CLI 安装，Desktop GUI 列表显示 `not-bundle` 属正常现象）**；生成 XLSX / Word / PDF / PPT 需宿主已启用官方 `office` 能力，否则会自动降级输出 Markdown / CSV。
 
 ## 核心能力
 

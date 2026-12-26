@@ -29,10 +29,15 @@ dsh plugin --profile <profile> add dsh-deliverables
 2. Verify registration and open a session in the **Standard** preset:
 
 ```sh
+# macOS / Linux
 dsh --profile <profile> --dump-config | grep dsh-deliverables
+# Windows PowerShell
+dsh --profile <profile> --dump-config | Select-String dsh-deliverables
 ```
 
-3. Run `/deliver` and specify your input file and desired format (for example, converting `samples/report-input.md` to HTML/Word or organizing `samples/workpaper-input.json` into a monthly-close XLSX). To uninstall, run `dsh plugin --profile <profile> remove dsh-deliverables`.
+3. Run `/deliver` and specify your input file and desired format (for example: *"Use `/deliver` to turn `samples/report-input.md` into an editable Word report"* or *"organize `samples/workpaper-input.json` into a monthly-close XLSX"*). To uninstall, run `dsh plugin --profile <profile> remove dsh-deliverables`.
+
+> **Before you start**: This is a **skill-only plugin (CLI-installed; showing `not-bundle` in Desktop GUI is expected)**. Generating XLSX, Word, PDF, or PPT requires the host's official `office` capability; otherwise it degrades cleanly to Markdown/CSV.
 
 ## Core Capabilities
 
