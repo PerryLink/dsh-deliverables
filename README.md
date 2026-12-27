@@ -7,12 +7,17 @@
 **面向 DeepSeek Harness 的交付物 Skill Pack（纯技能插件）：注册 `fin-deliver` 与 `research-deliver` 技能及 `/deliver` 命令，将已有底稿与研究报告整理为可编辑、可追溯的 XLSX / Word / PDF / HTML / PPT。**
 
 <!-- automd:compat -->
-DSH `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · Zero runtime dependencies
+DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25` · Apache-2.0 · Zero runtime dependencies
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
 > npm 累计下载量：**749**（2026-12-19 至 2026-12-21，[官方 API 核验](https://api.npmjs.org/downloads/point/2026-12-19:2026-12-21/dsh-deliverables)；npm 官方口径，含 CI/镜像/爬虫）
 <!-- /automd:npm-downloads -->
+
+
+### 装完后第一句试试
+
+> 使用 dsh-deliverables 对当前工作区执行一次快速检查并输出结构化摘要。
 
 ## 简介
 
@@ -38,6 +43,11 @@ dsh --profile <profile> --dump-config | Select-String dsh-deliverables
 3. 在会话中输入 `/deliver` 并指定输入文件与目标格式（例如：“用 `/deliver` 把 `samples/report-input.md` 整理为可编辑 Word 报告”或“把 `samples/workpaper-input.json` 整理为月结底稿 XLSX”）。卸载请执行 `dsh plugin --profile <profile> remove dsh-deliverables`。
 
 > **使用前注意**：本包为**纯技能插件（CLI 安装，Desktop GUI 列表显示 `not-bundle` 属正常现象）**；生成 XLSX / Word / PDF / PPT 需宿主已启用官方 `office` 能力，否则会自动降级输出 Markdown / CSV。
+
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
 
 ## 核心能力
 
@@ -77,7 +87,7 @@ dsh --profile <profile> --dump-config | Select-String dsh-deliverables
 
 ## 兼容性
 
-- **DeepSeek Harness**：`>=0.4.0-alpha.1 <0.5.0-0`
+- **DeepSeek Harness**：`>=0.4.0-rc.1 <0.5.0-0`
 - **Node.js**：`>=24.9.0 <25`（零运行时依赖）
 
 ## 扩展与进阶
