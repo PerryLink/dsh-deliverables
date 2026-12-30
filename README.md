@@ -7,7 +7,7 @@
 **面向 DeepSeek Harness 的交付物 Skill Pack（纯技能插件）：注册 `fin-deliver` 与 `research-deliver` 技能及 `/deliver` 命令，将已有底稿与研究报告整理为可编辑、可追溯的 XLSX / Word / PDF / HTML / PPT。**
 
 <!-- automd:compat -->
-DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · Apache-2.0 · Zero runtime dependencies
+DSH `>=0.4.0-rc.1 <0.5.0-0`（已适配 `0.4.1-alpha.1` PTC 默认模式） · Node `^24.22.3 || >=26.13.1` · Apache-2.0 · Zero runtime dependencies
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -17,7 +17,7 @@ DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · Apache-2.0 ·
 
 ### 装完后第一句试试
 
-> 使用 dsh-deliverables 对当前工作区执行一次快速检查并输出结构化摘要。
+> 用 `/deliver` 把 `samples/report-input.md` 整理为可编辑 Word 报告，或把 `samples/workpaper-input.json` 整理为月结底稿 XLSX。
 
 ## 简介
 
@@ -87,8 +87,8 @@ dsh --profile <profile> --dump-config | Select-String dsh-deliverables
 
 ## 兼容性
 
-- **DeepSeek Harness**：`>=0.4.0-rc.1 <0.5.0-0`
-- **Node.js**：`>=24.9.0 <25 || >=26.13.1`（零运行时依赖）
+- **DeepSeek Harness**：`>=0.4.0-rc.1 <0.5.0-0`（已适配 `0.4.1-alpha.1` PTC 默认模式）
+- **Node.js**：`^24.22.3 || >=26.13.1`（零运行时依赖）
 
 ## 扩展与进阶
 
