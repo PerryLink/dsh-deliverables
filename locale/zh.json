@@ -1,0 +1,8 @@
+{
+  "name": "dsh-deliverables",
+  "meta": {
+    "title": "Deliverables 财务与研究正式交付物 Skill Pack",
+    "summary": "面向 DeepSeek Harness 的纯技能交付物插件：注册 fin-deliver、research-deliver 技能与 /deliver 命令，将底稿与研究报告整理为来源可追溯、可编辑的 XLSX / Word / PDF / HTML / PPT。",
+    "detail": "dsh-deliverables 为 DeepSeek Harness（DSH 0.3/0.4.x）注册 fin-deliver 与 research-deliver 两个交付技能及 /deliver 命令，编排宿主官方 office 能力完成格式转换、公式重算与渲染，不新增工具、不建独立存储、零外联零运行依赖；未启用 office 时自动降级输出 Markdown/CSV。详细市场说明见 docs/MARKET-zh.md。"
+  }
+}

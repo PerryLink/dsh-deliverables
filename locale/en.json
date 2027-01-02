@@ -1,0 +1,8 @@
+{
+  "name": "dsh-deliverables",
+  "meta": {
+    "title": "Deliverables Financial & Research Deliverable Skill Pack",
+    "summary": "Skill-only deliverable pack for DeepSeek Harness registering fin-deliver, research-deliver, and /deliver to turn workpapers and research into traceable, editable XLSX, Word, PDF, HTML, and PPT files.",
+    "detail": "dsh-deliverables registers the fin-deliver and research-deliver skills plus the /deliver command for DeepSeek Harness (DSH 0.3/0.4.x), orchestrating host office capabilities with zero extra tools, zero local storage, and zero runtime dependencies—gracefully falling back to Markdown/CSV when office is unavailable. See docs/MARKET-en.md for full details."
+  }
+}
